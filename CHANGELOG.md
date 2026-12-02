@@ -2,6 +2,27 @@
 
 Alle veröffentlichten Versionen von Wortlaut. Die jeweils neueste steht oben.
 
+## 2.5.2 – 02.12.2026
+
+> Diktat nachvollziehbarer und reaktionsschneller: Phasen und Zeit im Blick, echte Abbruchmöglichkeit und spürbar weniger Vorarbeit beim Öffnen der Einstellungen.
+
+**Neu**
+- Diktatphasen im Statusfenster: „Erkennen“, „Formulieren“ und „Einfügen“ mit verstrichener Zeit in Sekunden.
+- Esc bricht Aufnahme oder Aufbereitung ab. Die Anfrage wird über die gesamte Kette gestoppt, ohne erneut zu diktieren oder einzufügen.
+- Einstellungsseiten werden erst beim ersten Öffnen erzeugt. Beim Speichern werden sie einmalig vollständig aufgebaut, damit die bestehende Speicherlogik unverändert bleibt.
+- Verlaufssuche läuft im Hintergrund; veraltete Suchläufe werden verworfen.
+- Neue kleine Regressionstests für Englisch-Prompt, Prompt-Modus, Suchnormalisierung und Einfüge-Status.
+
+**Geändert**
+- Statusanimation von etwa 30 auf 20 Bilder pro Sekunde reduziert.
+- Modus Englisch verwendet die automatische Spracherkennung bei oneAI, OpenAI-kompatiblen Endpunkten und Gemini. Die übrigen Modi bleiben bei Deutsch.
+- Einfüge-Ergebnis trennt nicht eingefügt, bestätigt, nicht bestätigt und nicht prüfbar. Nicht bestätigtes Einfügen wird nicht mehr als Erfolg gemeldet.
+- Der Schnellzugriff „Verlauf“ öffnet jetzt das echte Verlaufsfenster statt der Tastenseite.
+- US-Anbieter lassen sich ändern, ohne die Technikseite vorher geöffnet zu haben.
+
+**Hinweis**
+- Die neue Regressionstestsuite ist im Repo angelegt, läuft derzeit aber nicht automatisch in CI. Lokal: `dotnet test app2.Tests/Wortlaut.Tests.csproj -c Release`.
+
 ## 2.4.1 – 09.11.2026
 
 > Behoben: Ein englisches Diktat wurde ungefragt zur E-Mail.
