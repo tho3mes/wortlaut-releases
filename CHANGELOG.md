@@ -2,6 +2,30 @@
 
 Alle veröffentlichten Versionen von Wortlaut. Die jeweils neueste steht oben.
 
+## 2.6.0 – 03.12.2026
+
+> Verlässlicher diktieren: ehrlichere Einfüge- und Fehlerzustände, besseres Recovery, ruhigere Startseite und strenger Datenschutz für Diagnoselogs.
+
+**Neu**
+- Einfügezustände unterscheiden Vorbereitung, Tastatureingabe, Bestätigung, Nichtbestätigung und Fehlschlag. Mögliche Teileingaben werden nicht als „nicht eingefügt“ gemeldet.
+- Clipboard-Snapshot mit nativen Formaten und kopierten Streams. Restore nur bei unveränderter Clipboard-Sequenznummer; zwischenzeitlich fremd veränderter Inhalt bleibt erhalten.
+- Retry nach Abbruch oder Fehler der Aufbereitung verwendet dieselbe Audio. Nach erfolgreichem STT und anschließendem KI-Fehler steht der Rohtext als bewusste Recovery-Option bereit.
+- Startseite auf Diktieren, letzte Diktate sowie Gedächtnis und Stil gebündelt; Einstellungsfenster skalierbar und mit gut lesbaren Standardschriftgrößen.
+- Snippets und app-spezifischer Stil ergänzen die lokale Textverarbeitung.
+- oneAI-Chats werden auch auf Fehlerpfaden mit eigenem Timeout und geprüftem HTTP-Ergebnis aufgeräumt, ohne den ursprünglichen Fehler zu verdecken.
+- Diagnoselog nur noch über eine Positivliste mit bekannten Ereignissen und Zahlen. Standardmäßig ohne Log-Anhang, mit Vorschau und ausdrücklicher Freigabe vor E-Mail oder Kopieren.
+- `docs/WL-BASELINE.md` und `docs/specs/WL-WISPR-01.md` als Test- und Umsetzungsrahmen.
+
+**Behoben**
+- Fehler beim Setzen der Zwischenablage führen nicht mehr dazu, dass alter Clipboard-Inhalt eingefügt wird.
+- Modifier und `SendInput`-Fehler stoppen den Einfügevorgang; die erste UIA-Verifikation wartet kurz, damit langsame Apps nicht zu früh als fehlgeschlagen gelten.
+- Esc während der Aufbereitung hält die benötigte Retry-Audio bereit. Esc während der Aufnahme verwirft diese weiterhin und meldet das ehrlich.
+- `CS0103` durch fehlenden `JsonValueKind`-Kontext behoben; `System.Text.Json` ist zentral eingebunden.
+
+**Hinweis**
+- Native Clipboard-, Fokus- und App-Tests sowie der lokale Befehl `dotnet test app2.Tests/Wortlaut.Tests.csproj -c Release` bleiben Teil der Release-Abnahme. Der Build-Workflow führt die Regressionstests weiterhin nicht automatisch aus.
+- Der aktive Multi-User-Staging-Flow und der archivierte alte PROD-Flow sind getrennt dokumentiert. Diese Version ändert keine produktiven n8n-Flows.
+
 ## 2.5.2 – 02.12.2026
 
 > Diktat nachvollziehbarer und reaktionsschneller: Phasen und Zeit im Blick, echte Abbruchmöglichkeit und spürbar weniger Vorarbeit beim Öffnen der Einstellungen.
