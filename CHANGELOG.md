@@ -2,6 +2,23 @@
 
 Alle veröffentlichten Versionen von Wortlaut. Die jeweils neueste steht oben.
 
+## 2.6.1 – 05.12.2026
+
+> Verständlicher: Die Startseite ist ein Diktat-Hub, die Seiten heißen wie das, was sie tun, und das Statusfenster spricht Alltagssprache.
+
+**Geändert**
+- Startseite als Diktat-Hub: „Bereit zum Diktieren“ mit einem großen Knopf und dem Kürzel, darunter drei ruhige Statuszeilen (Mikrofon, Verbindung, Letztes Ergebnis), danach nur noch „Letzte Diktate“ und „Persönlich“ (Mein Stil, Verlauf einstellen, Mikrofon prüfen).
+- Neue Karte „Erste Schritte“ mit drei Sätzen, die nur erscheint, solange der Verlauf leer ist.
+- Seiten heißen in der Oberfläche, was sie tun: Start, Mikrofon, Tastenkürzel, Textarten, Verlauf, KI-Zugang, Ziel-Apps, Diagnose. Die internen Schlüssel bleiben unverändert, Tray und Querverweise funktionieren wie bisher.
+- „Modus“ heißt in der Oberfläche jetzt „Textart“; Hinweise verweisen auf die neuen Seitennamen.
+- Statusfenster in Alltagssprache: „Aufnahme läuft“, „Erkennen …“ (Textart als Untertitel), „Schreiben …“, „Einfügen …“, „Eingefügt in <App>“, „Text kopiert · Strg+V“, „Bitte im Zielfeld prüfen“, „Versuch 2 von 3“.
+- Fehlermeldungen nennen den nächsten Schritt: „Nichts gehört“ (Mikrofon prüfen), „Keine Verbindung“ (Schlüssel unter KI-Zugang prüfen), „Text nicht erzeugt“ (Im Tray: erneut senden), „Text nicht überarbeitet“ (Im Tray: Rohtext einfügen oder erneut senden), „Abgebrochen“, „Aufnahme verworfen“, „Mikrofon hört nichts“, „Mikrofon nicht verfügbar“, „Zu kurz“ (Etwas länger sprechen).
+
+**Hinweis**
+- Reine Oberflächen- und Textänderung: keine Änderung an Anbietern, Einfügelogik, Gedächtnis oder Datenformaten.
+- Technische Details wie HTTP-Status, Anbieter und Fehlertexte stehen unverändert im Log.
+- Es bleibt beim bewussten Verzicht auf einen Abbrechen-Knopf im Statusfenster: Es ist klickdurchlässig und nimmt keinen Fokus, Esc bricht ab.
+
 ## 2.6.0 – 03.12.2026
 
 > Verlässlicher diktieren: ehrlichere Einfüge- und Fehlerzustände, besseres Recovery, ruhigere Startseite und strenger Datenschutz für Diagnoselogs.
