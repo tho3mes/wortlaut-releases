@@ -2,6 +2,25 @@
 
 Alle veröffentlichten Versionen von Wortlaut. Die jeweils neueste steht oben.
 
+## 2.8.0 – 06.12.2026
+
+> Nachvollziehbar, wie lange ein Diktat dauert: Diagnose › Erweitert › Latz zeigt p50 und p95 je Schritt, kalt und warm getrennt. Nur Zahlen, nie dein Diktat.
+
+**Neu**
+- Latenz je Diktat unter Diagnose (Diagnose › Erweitert › Latz): p50 und p95 je Phase – Aufnahme, Erkennen, Schreiben, Einfügen und Gesamt – mit Anbieter, Lage (kalt oder warm), Anzahl der Messungen und Störungen. Kalt ist der erste Diktatvorgang nach dem Start oder nach mindestens 15 Minuten Pause.
+- Die Messung ist lokal in `%APPDATA%\Wortlaut\latenz.json`, Ringpuffer mit je 200 Werten. Gespeichert werden nur Zahlen: Phase, Anbieter, Dauer. Kein Diktattext, kein Fenstertitel, kein Pfad, kein Schlüssel.
+- Fehler, Abbrüche und Umwege auf einen anderen Anbieter werden nur gezählt und nie als Messwert geführt. Sie verfälschen damit p50 und p95 nicht.
+- Erst ab 20 Messungen wird ein Wert angezeigt; darunter steht „–“.
+- Die reine Dauer des Anbieter-Aufrufs wird zusätzlich zur Phase gemessen, damit Erkennen und Schreiben nicht nur als Summe dastehen.
+
+**Geändert**
+- Die bestehenden Messwerte aus der Bilanz (letzte 50 je Anbieter) bleiben unverändert; die neue Datei ist getrennt davon.
+
+**Hinweis**
+- Die Regressionstests laufen weiterhin nicht automatisch in CI. Lokal: `dotnet test app2.Tests/Wortlaut.Tests.csproj -c Release`.
+- Die Phasen „Verbindung“ (Login) und „Chat-Anlage“ sind in dieser Version noch nicht getrennt messbar; sie erscheinen leer, bis die Messung über `SocketsHttpHandler` nachgezogen ist.
+- Es wird nichts optimiert und nichts gestreamt: 2.8 misst zuerst, danach wird optimiert.
+
 ## 2.6.1 – 05.12.2026
 
 > Verständlicher: Die Startseite ist ein Diktat-Hub, die Seiten heißen wie das, was sie tun, und das Statusfenster spricht Alltagssprache.
