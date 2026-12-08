@@ -2,6 +2,16 @@
 
 Alle veröffentlichten Versionen von Wortlaut. Die jeweils neueste steht oben.
 
+## 2.8.1 – 07.12.2026
+
+> Die Latenz-Tabelle unter Diagnose zeigt wieder Werte.
+
+**Behoben**
+- Die Latenz je Diktat (Diagnose › Erweitert) blieb leer, weil die Karte gefüllt wurde, bevor sie in der Seite hing. Sie wird jetzt nach dem Einhängen gefüllt und zeigt p50 und p95 je Phase wie vorgesehen.
+
+**Hinweis**
+- Reine Korrektur der Anzeige: Messung, Speicherung, Grenzwerte und Datenformat sind unverändert.
+
 ## 2.8.0 – 06.12.2026
 
 > Nachvollziehbar, wie lange ein Diktat dauert: Diagnose › Erweitert › Latz zeigt p50 und p95 je Schritt, kalt und warm getrennt. Nur Zahlen, nie dein Diktat.
